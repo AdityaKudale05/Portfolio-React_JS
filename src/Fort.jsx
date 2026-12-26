@@ -1,4 +1,4 @@
-// The fort and lighthouse from the photo in the About section. The lamp lights up in dark mode.
+// The fort and lighthouse from the photo in the About section, with a sweeping beam.
 export default function Fort() {
   return (
     <svg className="fort" viewBox="0 0 1440 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">

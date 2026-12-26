@@ -1,60 +1,53 @@
 import { useState } from "react";
 import Fort from "./Fort.jsx";
-import Review from "./Review.jsx";
-import { certifications, links, skills } from "./content.js";
+import { badges, certifications, contests, links, skills, ticker } from "./content.js";
 
 const outside = { target: "_blank", rel: "noreferrer" };
 
 function Hero() {
   return (
-    <div className="sky hero band">
-      <header className="top">
-        <a className="name" href="#main">
-          Aditya Kudale
-        </a>
+    <div className="hero">
+      <header className="top band">
+        <a className="name" href="#main">Aditya Kudale</a>
         <nav aria-label="Sections">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
-          <a href="#credentials">Certifications</a>
+          <a href="#background">Background</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
-      <div className="hero-grid">
-        <div>
-          <h1>I build AI software, and the tools that check it’s secure.</h1>
-          <p className="lead">
-            I’m a Digital Specialist Engineer at Infosys in Bengaluru. My skills cover full-stack development,
-            generative AI and application security.
-          </p>
-          <p className="actions">
-            <a className="button" href={`mailto:${links.email}`}>
-              Email me
-            </a>
-            <a className="button quiet" href={links.resume} download>
-              Download résumé
-            </a>
-          </p>
-          <p className="actions">
-            <a href={links.github} {...outside}>
-              GitHub
-            </a>
-            <a href={links.linkedin} {...outside}>
-              LinkedIn
-            </a>
-          </p>
-        </div>
-        <div>
-          <Review />
-          <p className="note">A made-up example, not a real system.</p>
-        </div>
+      <div className="intro band">
+        <p className="role">Digital Specialist Engineer at Infosys</p>
+        <h1>
+          Aditya <br />
+          Kudale
+        </h1>
+        <p className="pitch">I build full-stack and generative AI software, with security designed in from the start.</p>
+        <p className="actions">
+          <a className="button" href={links.resume} download>Download résumé</a>
+          <a className="button quiet" href={`mailto:${links.email}`}>Email me</a>
+        </p>
       </div>
+      <Fort />
+    </div>
+  );
+}
+
+function Ticker() {
+  return (
+    <div className="ticker" aria-hidden="true">
+      {[0, 1].map((copy) => (
+        <ul key={copy}>
+          {ticker.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      ))}
     </div>
   );
 }
 
 function About() {
   return (
-    <section className="band about" id="about">
+    <section className="about band" id="about">
       <div className="photo">
         <img
           src="./img/aditya-Herosection.jpg"
@@ -64,14 +57,19 @@ function About() {
         />
       </div>
       <div>
-        <h2>About me</h2>
+        <h2>I care about the whole build</h2>
         <p className="lead">
-          I take features all the way, from the React screen to the database to the server they run on, and I back
-          every change with automated tests.
+          The screen people touch, the API behind it, the model that powers it and the server it runs on. I work
+          across all of them, and I back every change with automated tests.
         </p>
         <p>
-          I joined Infosys in July 2025, after a computer science degree at KLE Technological University in Hubli.
-          My résumé has the details of my experience and projects.
+          I’m based in Bengaluru, with 1.5 years of experience in full-stack and generative AI development. My
+          work brings together React and TypeScript, Python and FastAPI, Java and Spring Boot, and application
+          security.
+        </p>
+        <p className="actions">
+          <a href={links.linkedin} {...outside}>LinkedIn</a>
+          <a href={links.github} {...outside}>GitHub</a>
         </p>
       </div>
     </section>
@@ -80,47 +78,72 @@ function About() {
 
 function Skills() {
   return (
-    <section className="band deep" id="skills">
-      <h2>Skills</h2>
-      <dl className="skills">
-        {skills.map(({ area, core, more }) => (
-          <div key={area}>
-            <dt>{area}</dt>
-            <dd>
-              {core.length > 0 && <strong>{core.join(", ")}</strong>}
-              {core.length > 0 && ", "}
-              {more.join(", ")}
-            </dd>
-          </div>
+    <section className="band" id="skills">
+      <h2>What I work with</h2>
+      <div className="tiles">
+        {skills.map(({ area, tone, wide, core, more }) => (
+          <article key={area} className={`tile rise ${tone} ${wide ? "wide" : ""}`}>
+            <h3>{area}</h3>
+            <ul className="core">{core.map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="more">{more.map((s) => <li key={s}>{s}</li>)}</ul>
+          </article>
         ))}
-      </dl>
+      </div>
     </section>
   );
 }
 
-function Credentials() {
+function Background() {
   return (
-    <section className="band credentials" id="credentials">
-      <div>
+    <section className="background" id="background">
+      <div className="band">
+        <h2>Where I’ve been</h2>
+        <ol className="path">
+          <li className="rise">
+            <p className="when">2021 to 2025</p>
+            <h3>B.E. Computer Science and Engineering</h3>
+            <p>KLE Technological University, Hubli</p>
+          </li>
+          <li className="rise">
+            <p className="when">July 2025 to now</p>
+            <h3>Digital Specialist Engineer</h3>
+            <p>Infosys Limited, Bengaluru. Full-stack development, generative AI and application security.</p>
+          </li>
+        </ol>
+
         <h2>Certifications</h2>
         <ul className="certs">
-          {certifications.map(([name, issuer, date]) => (
-            <li key={name}>
+          {certifications.map(([name, level, from]) => (
+            <li key={name} className="rise">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path className="ribbon" d="M15 27 11 46l13-6 13 6-4-19Z" />
+                <circle cx="24" cy="18" r="16" />
+                <path className="tick" d="m17 18 5 5 9-10" />
+              </svg>
               <h3>{name}</h3>
-              <p>
-                {issuer}, {date}
-              </p>
+              <p>{level}</p>
+              <p>{from}</p>
             </li>
           ))}
         </ul>
+        <p className="badges">
+          <strong>Google Cloud skill badges, June to September 2026:</strong> {badges.join(", ")}.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Challenges() {
+  return (
+    <section className="challenges band">
+      <div>
+        <p className="big">150+</p>
+        <p className="lead">data structures and algorithms problems solved on LeetCode, GeeksforGeeks and Coding Ninjas</p>
       </div>
       <div>
-        <h2>Education</h2>
-        <h3>B.E. in Computer Science and Engineering</h3>
-        <p>KLE Technological University, Hubli, 2021 to 2025</p>
-        <h2>Coding challenges</h2>
-        <p>Solved more than 150 problems on LeetCode, GeeksforGeeks and Coding Ninjas.</p>
-        <p>Competed in the Adobe GenSolve Hackathon, Flipkart GRiD and the Amazon ML Challenge.</p>
+        <h2>Competed in</h2>
+        <ul>{contests.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>
     </section>
   );
@@ -138,32 +161,16 @@ function Contact() {
     setTimeout(() => setCopied(""), 3000);
   };
   return (
-    <section className="sky contact" id="contact">
-      <div className="band">
-        <h2>Get in touch</h2>
-        <p className="lead">Have a question about my work, or something to build? Send me an email.</p>
-        <p>
-          <a className="address" href={`mailto:${links.email}`}>
-            {links.email}
-          </a>
-        </p>
-        <p className="actions">
-          <button type="button" className="button" onClick={copy}>
-            Copy email address
-          </button>
-          <a href={links.resume} download>
-            Download résumé
-          </a>
-          <a href={links.linkedin} {...outside}>
-            LinkedIn
-          </a>
-          <a href={links.github} {...outside}>
-            GitHub
-          </a>
-          <span role="status">{copied}</span>
-        </p>
-      </div>
-      <Fort />
+    <section className="contact band" id="contact">
+      <h2>Let’s build something</h2>
+      <a className="address" href={`mailto:${links.email}`}>{links.email}</a>
+      <p className="actions">
+        <button type="button" className="button" onClick={copy}>Copy email address</button>
+        <a className="button quiet" href={links.resume} download>Download résumé</a>
+        <a href={links.linkedin} {...outside}>LinkedIn</a>
+        <a href={links.github} {...outside}>GitHub</a>
+        <span role="status">{copied}</span>
+      </p>
     </section>
   );
 }
@@ -173,16 +180,16 @@ export default function App() {
     <>
       <main id="main">
         <Hero />
+        <Ticker />
         <About />
         <Skills />
-        <Credentials />
+        <Background />
+        <Challenges />
         <Contact />
       </main>
       <footer className="band">
         <p>Aditya Kudale, Bengaluru</p>
-        <a href={`${links.github}/Portfolio-React_JS`} {...outside}>
-          Source for this site
-        </a>
+        <a href={`${links.github}/Portfolio-React_JS`} {...outside}>Source for this site</a>
       </footer>
     </>
   );
