@@ -8,7 +8,7 @@ function Hero() {
   return (
     <div className="hero">
       <header className="top band">
-        <a className="name" href="#main">Aditya Kudale</a>
+        <a className="name" href="#main">Let’s know Aditya</a>
         <nav aria-label="Sections">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -189,7 +189,7 @@ export default function App() {
       </main>
       <footer className="band">
         <p>Aditya Kudale, Bengaluru</p>
-        <a href={`${links.github}/Portfolio-React_JS`} {...outside}>Source for this site</a>
+        <p>Let’s know Aditya</p>
       </footer>
     </>
   );

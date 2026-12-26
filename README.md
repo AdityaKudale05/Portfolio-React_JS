@@ -1,4 +1,4 @@
-# Aditya Kudale's portfolio
+# Let's know Aditya
 
 A single-page portfolio built with React 19 and Vite.
 
